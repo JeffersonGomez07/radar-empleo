@@ -1,0 +1,20 @@
+{
+  "consultas_getonboard": ["full stack", "backend", "react", ".net", "python", "data analyst", "junior", "trainee"],
+  "consultas_jsearch": [
+    "junior full stack developer in Costa Rica",
+    "junior backend developer .NET Python Node in Costa Rica",
+    "junior data analyst in Costa Rica",
+    "software developer intern in Costa Rica",
+    "desarrollador junior Costa Rica"
+  ],
+  "habilidades": {
+    "react": 3, "next.js": 3, "node": 3, "express": 2, "c#": 3, ".net": 3, "python": 3, "flask": 2,
+    "javascript": 2, "java": 1, "sql": 2, "postgresql": 2, "mysql": 2, "sql server": 2, "mongodb": 1,
+    "power bi": 3, "excel": 1, "pandas": 2, "scikit-learn": 2, "azure": 1, "git": 1, "scrum": 1, "api rest": 2, "rest api": 2
+  },
+  "puestos_titulo": ["full stack", "fullstack", "full-stack", "backend", "back-end", "back end", "frontend", "front-end", "developer", "desarrollador", "programador", "software", "data analyst", "analista de datos", "bi analyst", ".net", "python", "react"],
+  "nivel_bueno": ["junior", "jr", "trainee", "intern", "internship", "pasante", "pasantía", "practicante", "práctica", "entry level", "entry-level", "graduate"],
+  "nivel_excluir": ["senior", "sr", "lead", "líder", "principal", "staff", "architect", "arquitecto", "manager", "gerente", "head", "director"],
+  "puntaje_minimo": 8,
+  "dias_maximos": 30
+}

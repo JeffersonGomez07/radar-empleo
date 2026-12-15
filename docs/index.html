@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Radar de empleos</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--txt:#17202a;--mut:#5d6875;--ac:#0b6bcb;--line:#dfe3e8}
+@media(prefers-color-scheme:dark){:root{--bg:#10141a;--card:#1a2029;--txt:#e7ebf0;--mut:#99a4b2;--ac:#6db3ff;--line:#2b333f}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+main{max-width:760px;margin:auto;padding:20px 14px}h1{margin:0 0 4px;font-size:1.5rem}
+.mut{color:var(--mut);font-size:.85rem}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--txt)}
+input{flex:1;min-width:180px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+article a{color:var(--ac);font-weight:600;text-decoration:none}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:0 8px;margin:6px 4px 0 0;font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Radar de empleos</h1>
+<div class="mut" id="estado">Cargando…</div>
+<div class="filtros">
+<input id="q" placeholder="Buscar puesto, empresa o habilidad">
+<select id="fuente"><option value="">Todas las fuentes</option></select>
+<select id="orden"><option value="fecha">Más recientes</option><option value="puntaje">Mejor puntaje</option></select>
+</div>
+<div id="lista"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, texto, clase) => { const e = document.createElement(tag); if (texto) e.textContent = texto; if (clase) e.className = clase; return e; };
+let empleos = [];
+const fecha = j => j.publicado || j.visto;
+function pintar() {
+  const q = $("q").value.toLowerCase(), f = $("fuente").value;
+  const l = empleos.filter(j => (!f || j.fuente === f) && [j.titulo, j.empresa, j.lugar, ...j.habilidades].join(" ").toLowerCase().includes(q));
+  l.sort((a, b) => $("orden").value === "puntaje" ? b.puntaje - a.puntaje : new Date(fecha(b)) - new Date(fecha(a)));
+  $("lista").replaceChildren(...l.map(j => {
+    const art = el("article"), a = el("a", j.titulo);
+    if (/^https:\/\//.test(j.url)) a.href = j.url;
+    a.target = "_blank"; a.rel = "noopener";
+    art.append(a, el("div", [j.empresa, j.lugar].filter(Boolean).join(" · ")),
+      el("div", `${j.fuente} · ${new Date(fecha(j)).toLocaleDateString("es-CR")} · puntaje ${j.puntaje}`, "mut"),
+      ...j.habilidades.map(h => el("span", h, "tag")));
+    return art;
+  }));
+  if (!l.length) $("lista").append(el("p", "No hay empleos con esos filtros.", "mut"));
+}
+fetch("jobs.json", {cache: "no-store"}).then(r => r.json()).then(d => {
+  empleos = d.empleos;
+  $("estado").textContent = d.actualizado
+    ? `${empleos.length} empleos · actualizado ${new Date(d.actualizado).toLocaleString("es-CR")} · ` + Object.entries(d.fuentes).map(([k, v]) => `${k}: ${v}`).join(" · ")
+    : "Todavía no se ha corrido la primera búsqueda.";
+  [...new Set(empleos.map(j => j.fuente))].sort().forEach(f => $("fuente").add(new Option(f, f)));
+  pintar();
+}).catch(() => $("estado").textContent = "No se pudo cargar jobs.json.");
+["q", "fuente", "orden"].forEach(i => $(i).addEventListener("input", pintar));
+</script>
+</body>
+</html>
