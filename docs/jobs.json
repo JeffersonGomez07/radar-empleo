@@ -1,12 +1,28 @@
 {
- "actualizado": "2026-12-17T13:02:04+00:00",
+ "actualizado": "2026-12-17T22:04:48+00:00",
  "ultimo_jsearch": null,
  "fuentes": {
   "JSearch": "sin configurar",
   "Alertas LinkedIn": "sin configurar",
-  "Get on Board": "85 resultados"
+  "Get on Board": "82 resultados"
  },
  "empleos": [
+  {
+   "titulo": "Desarrollador Full-Stack · Soporte N2",
+   "empresa": "BC Tecnología",
+   "lugar": "Remoto",
+   "url": "https://www.getonbrd.com/jobs/desarrollador-full-stack-soporte-n2-bc-tecnologia-remote",
+   "publicado": "2026-12-17T21:41:46+00:00",
+   "fuente": "Get on Board",
+   "puntaje": 13,
+   "habilidades": [
+    "node",
+    "java",
+    "sql",
+    "sql server"
+   ],
+   "visto": "2026-12-17T22:04:48+00:00"
+  },
   {
    "titulo": "Software Developer (Java) |",
    "empresa": "Val Esway Consulting, LLC",
