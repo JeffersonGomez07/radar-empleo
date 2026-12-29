@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-28T22:27:21+00:00",
+ "actualizado": "2026-12-29T07:05:22+00:00",
  "ultimo_jsearch": null,
  "fuentes": {
   "JSearch": "sin configurar",
   "Alertas LinkedIn": "sin configurar",
-  "Get on Board": "32 resultados"
+  "Get on Board": "30 resultados"
  },
  "empleos": [
   {
@@ -36,23 +36,6 @@
     "javascript",
     "java",
     "mysql"
-   ],
-   "visto": "2026-12-15T02:36:55+00:00"
-  },
-  {
-   "titulo": "Back-end Developer (Python/Django)",
-   "empresa": "HedgeApple",
-   "lugar": "Remoto",
-   "url": "https://www.getonbrd.com/jobs/backend-developer-python-django-hedgeapple-remote",
-   "publicado": "2026-11-29T04:22:29+00:00",
-   "fuente": "Get on Board",
-   "puntaje": 19,
-   "habilidades": [
-    "react",
-    "python",
-    "sql",
-    "postgresql",
-    "git"
    ],
    "visto": "2026-12-15T02:36:55+00:00"
   }
